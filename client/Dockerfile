@@ -1,0 +1,21 @@
+# Frontend: React + Vite dev server on 5173
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+RUN npm install
+
+# Copy the rest of the frontend code
+COPY . .
+
+# Vite default port
+ENV PORT=5173
+EXPOSE 5173
+
+# Run Vite dev server, accessible from host
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5173"]
+
+
+
